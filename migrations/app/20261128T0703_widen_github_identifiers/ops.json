@@ -1,0 +1,302 @@
+[
+  {
+    "id": "alterType.GitHubAccount.githubUserId",
+    "label": "Alter type of \"GitHubAccount\".\"githubUserId\" to int8",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "githubUserId",
+        "table": "GitHubAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"githubUserId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubAccount",
+          "githubUserId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"githubUserId\" on \"GitHubAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"githubUserId\" to int8",
+        "sql": "ALTER TABLE \"public\".\"GitHubAccount\" ALTER COLUMN \"githubUserId\" TYPE int8 USING \"githubUserId\"::int8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"githubUserId\" has type \"bigint\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubAccount",
+          "githubUserId",
+          "bigint"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.GitHubInstallation.installationId",
+    "label": "Alter type of \"GitHubInstallation\".\"installationId\" to int8",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "installationId",
+        "table": "GitHubInstallation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"installationId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubInstallation",
+          "installationId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"installationId\" on \"GitHubInstallation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"installationId\" to int8",
+        "sql": "ALTER TABLE \"public\".\"GitHubInstallation\" ALTER COLUMN \"installationId\" TYPE int8 USING \"installationId\"::int8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"installationId\" has type \"bigint\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubInstallation",
+          "installationId",
+          "bigint"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.Issue.githubIssueId",
+    "label": "Alter type of \"Issue\".\"githubIssueId\" to int8",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "githubIssueId",
+        "table": "Issue"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"githubIssueId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Issue",
+          "githubIssueId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"githubIssueId\" on \"Issue\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"githubIssueId\" to int8",
+        "sql": "ALTER TABLE \"public\".\"Issue\" ALTER COLUMN \"githubIssueId\" TYPE int8 USING \"githubIssueId\"::int8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"githubIssueId\" has type \"bigint\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Issue",
+          "githubIssueId",
+          "bigint"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.PullRequest.githubPrId",
+    "label": "Alter type of \"PullRequest\".\"githubPrId\" to int8",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "githubPrId",
+        "table": "PullRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"githubPrId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "PullRequest",
+          "githubPrId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"githubPrId\" on \"PullRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"githubPrId\" to int8",
+        "sql": "ALTER TABLE \"public\".\"PullRequest\" ALTER COLUMN \"githubPrId\" TYPE int8 USING \"githubPrId\"::int8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"githubPrId\" has type \"bigint\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "PullRequest",
+          "githubPrId",
+          "bigint"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.PullRequestReview.githubReviewId",
+    "label": "Alter type of \"PullRequestReview\".\"githubReviewId\" to int8",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "githubReviewId",
+        "table": "PullRequestReview"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"githubReviewId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "PullRequestReview",
+          "githubReviewId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"githubReviewId\" on \"PullRequestReview\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"githubReviewId\" to int8",
+        "sql": "ALTER TABLE \"public\".\"PullRequestReview\" ALTER COLUMN \"githubReviewId\" TYPE int8 USING \"githubReviewId\"::int8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"githubReviewId\" has type \"bigint\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "PullRequestReview",
+          "githubReviewId",
+          "bigint"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.Repository.githubRepoId",
+    "label": "Alter type of \"Repository\".\"githubRepoId\" to int8",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "githubRepoId",
+        "table": "Repository"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"githubRepoId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "githubRepoId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"githubRepoId\" on \"Repository\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"githubRepoId\" to int8",
+        "sql": "ALTER TABLE \"public\".\"Repository\" ALTER COLUMN \"githubRepoId\" TYPE int8 USING \"githubRepoId\"::int8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"githubRepoId\" has type \"bigint\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "githubRepoId",
+          "bigint"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  }
+]

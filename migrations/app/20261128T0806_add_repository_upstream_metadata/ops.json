@@ -1,0 +1,242 @@
+[
+  {
+    "id": "column.public.Repository.parentFullName",
+    "label": "Add column \"parentFullName\" to \"Repository\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "parentFullName",
+        "table": "Repository"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"parentFullName\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "parentFullName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"parentFullName\" on \"Repository\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"parentFullName\"",
+        "sql": "ALTER TABLE \"public\".\"Repository\" ADD COLUMN \"parentFullName\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"parentFullName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "parentFullName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"parentFullName\" on \"Repository\""
+        }
+      },
+      {
+        "description": "verify column \"parentFullName\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "parentFullName",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Repository.parentUrl",
+    "label": "Add column \"parentUrl\" to \"Repository\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "parentUrl",
+        "table": "Repository"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"parentUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "parentUrl"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"parentUrl\" on \"Repository\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"parentUrl\"",
+        "sql": "ALTER TABLE \"public\".\"Repository\" ADD COLUMN \"parentUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"parentUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "parentUrl"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"parentUrl\" on \"Repository\""
+        }
+      },
+      {
+        "description": "verify column \"parentUrl\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "parentUrl",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Repository.sourceFullName",
+    "label": "Add column \"sourceFullName\" to \"Repository\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "sourceFullName",
+        "table": "Repository"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"sourceFullName\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "sourceFullName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"sourceFullName\" on \"Repository\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"sourceFullName\"",
+        "sql": "ALTER TABLE \"public\".\"Repository\" ADD COLUMN \"sourceFullName\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"sourceFullName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "sourceFullName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"sourceFullName\" on \"Repository\""
+        }
+      },
+      {
+        "description": "verify column \"sourceFullName\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "sourceFullName",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Repository.sourceUrl",
+    "label": "Add column \"sourceUrl\" to \"Repository\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "sourceUrl",
+        "table": "Repository"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"sourceUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "sourceUrl"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"sourceUrl\" on \"Repository\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"sourceUrl\"",
+        "sql": "ALTER TABLE \"public\".\"Repository\" ADD COLUMN \"sourceUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"sourceUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "sourceUrl"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"sourceUrl\" on \"Repository\""
+        }
+      },
+      {
+        "description": "verify column \"sourceUrl\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Repository",
+          "sourceUrl",
+          "text"
+        ]
+      }
+    ]
+  }
+]

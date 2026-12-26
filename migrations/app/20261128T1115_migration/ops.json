@@ -1,0 +1,142 @@
+[
+  {
+    "id": "column.public.Automation.progressJson",
+    "label": "Add column \"progressJson\" to \"Automation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "progressJson",
+        "table": "Automation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"progressJson\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Automation",
+          "progressJson"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"progressJson\" on \"Automation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"progressJson\"",
+        "sql": "ALTER TABLE \"public\".\"Automation\" ADD COLUMN \"progressJson\" text DEFAULT '{}' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"progressJson\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Automation",
+          "progressJson"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"progressJson\" on \"Automation\""
+        }
+      },
+      {
+        "description": "verify column \"progressJson\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Automation",
+          "progressJson",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"progressJson\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Automation",
+          "progressJson",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.GitHubAccount.syncStateJson",
+    "label": "Add column \"syncStateJson\" to \"GitHubAccount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "syncStateJson",
+        "table": "GitHubAccount"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"syncStateJson\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubAccount",
+          "syncStateJson"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"syncStateJson\" on \"GitHubAccount\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"syncStateJson\"",
+        "sql": "ALTER TABLE \"public\".\"GitHubAccount\" ADD COLUMN \"syncStateJson\" text DEFAULT '{}' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"syncStateJson\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubAccount",
+          "syncStateJson"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"syncStateJson\" on \"GitHubAccount\""
+        }
+      },
+      {
+        "description": "verify column \"syncStateJson\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubAccount",
+          "syncStateJson",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"syncStateJson\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "GitHubAccount",
+          "syncStateJson",
+          "NO"
+        ]
+      }
+    ]
+  }
+]

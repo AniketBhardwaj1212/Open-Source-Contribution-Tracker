@@ -1,0 +1,80 @@
+name: PR Auto-Assignee & Label Sync
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize]
+
+permissions:
+  issues: read
+  pull-requests: write
+
+jobs:
+  sync-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync Assignee and Labels from Linked Issue
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const pr = context.payload.pull_request;
+            const prBody = pr.body || '';
+
+            // Match references like: closes #123, fixes #123, resolve #123
+            const issueRegex = /(?:close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved)\s+#(\d+)/gi;
+            let match;
+            const issueNumbers = [];
+
+            while ((match = issueRegex.exec(prBody)) !== null) {
+              const num = parseInt(match[1], 10);
+              if (!issueNumbers.includes(num)) {
+                issueNumbers.push(num);
+              }
+            }
+
+            if (issueNumbers.length === 0) {
+              console.log('No linked issue found in PR description.');
+              return;
+            }
+
+            const targetIssueNum = issueNumbers[0];
+            console.log(`Processing linked issue #${targetIssueNum}`);
+
+            // Fetch linked issue details
+            const { data: issue } = await github.rest.issues.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: targetIssueNum
+            });
+
+            // 1. Sync Assignees from Issue to PR
+            const issueAssignees = issue.assignees ? issue.assignees.map(a => a.login) : [];
+            if (issueAssignees.length > 0) {
+              await github.rest.issues.addAssignees({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                assignees: issueAssignees
+              });
+              console.log(`Assigned PR #${pr.number} to: ${issueAssignees.join(', ')}`);
+            } else if (pr.user && pr.user.login) {
+              // Fallback: assign PR creator if issue had no assignee
+              await github.rest.issues.addAssignees({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                assignees: [pr.user.login]
+              });
+            }
+
+            // 2. Sync Labels from Issue to PR
+            const issueLabels = issue.labels ? issue.labels.map(l => typeof l === 'string' ? l : l.name) : [];
+            if (issueLabels.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                labels: issueLabels
+              });
+              console.log(`Applied labels to PR #${pr.number}: ${issueLabels.join(', ')}`);
+            }
